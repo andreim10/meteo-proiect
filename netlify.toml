@@ -1,0 +1,3 @@
+# Netlify publică folderul "site" la fiecare push pe ramura principală.
+[build]
+  publish = "site"
