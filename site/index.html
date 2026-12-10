@@ -30,7 +30,7 @@ svg.i{width:1em;height:1em;font-size:20px;fill:none;stroke:currentColor;stroke-w
 svg.w{width:34px;height:34px;flex:none;display:block}
 
 /* scena */
-#sky{position:relative;height:clamp(660px,100svh,900px);overflow:hidden;color:#fff;background:#2b5f97}
+#sky{position:relative;height:clamp(640px,calc(100svh - 62px),860px);overflow:hidden;color:#fff;background:#2b5f97}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:ew-resize}
 .over{position:relative;pointer-events:none;max-width:1240px;margin:0 auto;padding:16px max(16px,2vw)}
 .over>*>*{pointer-events:auto}
@@ -98,12 +98,37 @@ select,.in{height:46px;padding:0 12px;border-radius:10px;border:1px solid #5d8b8
 .year.now{font-weight:700;color:var(--sun)}
 .hzr{grid-template-columns:110px minmax(0,1fr) auto}
 .lv{font-weight:600}.lv::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
+#nav{position:sticky;top:0;z-index:8;background:var(--g);border-block:1px solid var(--line)}
+#nav div{display:flex;gap:2px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:8px max(8px,1.2vw);scrollbar-width:none}
+#nav a{flex:none;padding:10px;border-radius:9px;text-decoration:none;font-weight:500;font-size:15px}
+#nav a:hover{background:#215154}
+section[id]{scroll-margin-top:58px}
+#quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#quick a{pointer-events:auto;padding:8px 14px;border-radius:10px;background:#0b1f2ab8;border:1px solid #ffffff59;font-size:15px;font-weight:600;text-decoration:none;text-shadow:none}
+#quick a:hover{background:#0b1f2aee}#quick span{font-weight:400;opacity:.85}
+.acts2{grid-template-columns:120px minmax(60px,220px) 76px minmax(0,1fr)}
+.ap{grid-template-columns:34px minmax(0,1.2fr) minmax(0,1fr) 150px}
+.rt{grid-template-columns:72px 34px minmax(0,1fr) 60px}
+#map{height:440px;border-radius:14px;background:#0a2022;z-index:0}
+.frow{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-bottom:18px}
+.frow label{font-size:14px;color:var(--mut)}.frow .in{display:block;margin-top:4px;width:130px;color:var(--ink)}.frow .wide{width:210px}
+.ghost{height:46px;padding:0 16px;border:1px solid #5d8b8b;border-radius:10px;background:none}.ghost:hover{background:#215154}.ghost[aria-pressed=true]{background:var(--sun);color:#1c2410;border-color:var(--sun)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:130px;margin:14px 0 4px}.bars i{flex:1;background:var(--sun);border-radius:4px 4px 0 0;min-height:1px}
+.ax{display:flex;justify-content:space-between}
+ul.tips{margin:12px 0 0;padding-left:20px}ul.tips li{margin:6px 0}
+.ch{display:flex;flex-direction:column;gap:10px;max-height:380px;overflow-y:auto;margin-bottom:14px}
+.ch p{white-space:pre-line;padding:11px 15px;border-radius:14px;background:var(--p);max-width:70ch;align-self:flex-start;flex:none}
+.ch .q{background:var(--sun);color:#1c2410;align-self:flex-end;max-width:80%}
+.wet{color:var(--bad);font-weight:600}
+.leaflet-container{font:13px Onest,sans-serif}.leaflet-container a{color:#0b5c8a}
 footer{border-top:1px solid var(--line)}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){
- #sky{height:clamp(600px,94svh,780px)}
+ #sky{height:clamp(660px,calc(100svh - 56px),800px)}
+ .acts2{grid-template-columns:100px minmax(0,1fr) 72px}.acts2 .sub{grid-column:1/4}
+ .ap{grid-template-columns:34px minmax(0,1fr) auto}.hideS{display:none}.rt{grid-template-columns:56px 34px minmax(0,1fr) auto}#map{height:340px}
  .top{flex-wrap:wrap}.sb{flex:1 0 100%;max-width:none}.acts{margin:0;width:100%}.ib{flex:1}
- .hero{padding-top:18px}
+ .hero{padding-top:14px}#temp{font-size:92px;margin:4px 0 6px}#quick{gap:6px;margin-top:10px}#quick a{font-size:14px;padding:5px 9px}
  .day{grid-template-columns:54px 34px 34px minmax(50px,1fr) 34px;gap:4px 8px}
  .day .d{grid-area:2/1/3/6}
  .city{grid-template-columns:34px minmax(0,1fr) 50px 44px;gap:2px 10px}.city .h{display:none}
@@ -139,28 +164,44 @@ footer{border-top:1px solid var(--line)}
       <div id="temp"></div>
       <p id="desc"></p>
       <p id="feel"></p>
+      <div id="quick"></div>
     </div>
   </div>
 </header>
+<nav id="nav" aria-label="Secțiuni"><div><a href="#azi">Azi</a><a href="#zile">10 zile</a><a href="#asistent">Asistent</a><a href="#radar">Radar</a><a href="#traseu">Traseu</a><a href="#zboruri">Aeroporturi</a><a href="#sanatate">Sănătate</a><a href="#energie">Energie</a><a href="#stele">Stele</a><a href="#natura">Grădină, pescuit</a><a href="#orase">Orașe, istoric</a><a href="#alerte">Alerte</a></div></nav>
 <div id="msg" role="status" hidden></div>
 <main id="app" hidden>
   <div class="band key"><span><b class="t"></b>Dealul: temperatura pe 24 h</span><span><b></b>Sub deal: șansa de precipitații</span><span>Plimbă cursorul sau degetul pe deal ca să vezi altă oră.</span></div>
-  <section class="band two">
+  <section class="band" id="azi"><h2>La ce e bună ziua</h2><div class="four" id="home"></div><div id="rufe" style="margin-top:24px"></div><h3 style="margin:28px 0 6px">Cât de potrivită e vremea</h3><div id="acts"></div></section>
+  <div class="tint"><section id="zile" class="band two">
     <div><h2>Următoarele 10 zile</h2><div id="days"></div></div>
     <div><h2>Acum</h2><div id="warn"></div><dl class="facts" id="now"></dl></div>
+  </section></div>
+  <section class="band two" id="asistent">
+    <div><h2>Întreabă despre vreme</h2><div class="ch" id="chat" aria-live="polite" tabindex="0"><p>Salut! Întreabă-mă ce vrei despre vremea din orașul ales.</p></div>
+      <div class="frow" id="chips" style="gap:8px;margin:0"></div><form class="form" id="chf"><input class="in" id="chq" autocomplete="off" placeholder="O să plouă mâine?" aria-label="Întrebarea ta"><button class="btn">Trimite</button></form></div>
+    <div><h2>Buletinul zilei</h2><p id="brief" class="mut"></p><button class="btn" id="say" style="margin-top:16px">Ascultă</button></div>
   </section>
-  <div class="tint"><section class="band"><h2>La ce e bună ziua</h2><div class="four" id="home"></div></section></div>
-  <section class="band two">
-    <div><h2>Aer și polen</h2><div id="health"></div></div>
+  <div class="tint"><section class="band" id="radar"><h2>Radar de ploaie</h2><div id="map"></div><div class="form" style="align-items:center"><button class="ghost" id="play">Pornește</button><button class="ghost" id="sat" hidden>Satelit</button><span id="rt" class="mut"></span></div></section></div>
+  <section class="band" id="traseu"><h2>Vremea pe traseu</h2><form class="frow" id="trf"><label>Plecare<input class="in wide" id="ta" value="București"></label><label>Destinație<input class="in wide" id="tb" value="Brașov"></label><button class="btn">Vezi drumul</button></form><div id="tr" class="mut">Dacă pleci acum: vremea în fiecare punct, la ora la care ajungi acolo.</div></section>
+  <div class="tint"><section class="band" id="zboruri"><h2>Aeroporturi</h2><div id="aero" class="mut">Se verifică aeroporturile…</div><p class="sm mut" style="margin-top:12px">Risc orientativ de întârziere, doar după vizibilitate, vânt și fenomene în următoarele 3 ore.</p></section></div>
+  <section id="sanatate" class="band two">
+    <div><h2>Aer și polen</h2><div id="health"></div><p id="migr" style="margin-top:12px"></p></div>
     <div><h2>Soare și piele</h2><div id="uv"></div>
       <p style="margin-top:16px"><label class="sm mut" for="skin">Tipul tău de piele</label><br><select id="skin"><option value="2.5">I – foarte deschis</option><option value="3">II – deschis</option><option value="4" selected>III – intermediar</option><option value="5">IV – măsliniu</option><option value="8">V – brun</option><option value="13">VI – foarte închis</option></select></p></div>
   </section>
-  <div class="tint"><section class="band two">
+  <div class="tint"><section class="band two" id="energie">
+    <div><h2>Panouri solare</h2><div class="frow"><label>Putere (kWp)<input class="in" id="kwp" type="number" min="0.5" max="100" step="0.5" value="5"></label><label>Preț (lei/kWh)<input class="in" id="lei" type="number" min="0" max="10" step="0.1" value="1.3"></label></div><div id="solar"></div></div>
+    <div><h2>Aerisit și căldură</h2><div class="frow"><label>În casă (°C)<input class="in" id="tin" type="number" min="5" max="40" value="22"></label><label>Umiditate (%)<input class="in" id="hin" type="number" min="10" max="95" value="50"></label></div><div id="smart"></div></div>
+  </section></div>
+  <section class="band two" id="stele"><div><h2>Cerul nopții</h2><div id="astro"></div></div><div><h2>Poluare luminoasă</h2><label class="sm mut" for="bort">Scara Bortle: 1 cer perfect, 9 centru de oraș mare</label><br><select id="bort" style="margin-top:6px"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select><p class="sm mut" style="margin-top:10px">Estimată din populația orașului. Alege altă valoare dacă mergi în afara lui.</p></div></section>
+  <div class="tint"><section class="band two" id="natura"><div><h2>Grădină și sol</h2><div id="agri"></div></div><div><h2>Pescuit</h2><div id="fish"></div></div></section></div>
+  <section id="orase" class="band two">
     <div><h2>Orașele tale</h2><div id="ct"></div>
       <form class="form" id="cf"><input class="in" id="cq" placeholder="Adaugă un oraș" aria-label="Adaugă un oraș"><button class="btn">Adaugă</button></form></div>
     <div><h2>Aceeași zi, în alți ani</h2><div id="ht" class="mut">Se încarcă arhiva…</div><p id="hm" class="sm mut" style="margin-top:14px"></p></div>
-  </section></div>
-  <section class="band"><h2>Alerte de dezastre naturale</h2><div id="hz"></div></section>
+  </section>
+  <div class="tint"><section id="alerte" class="band"><h2>Alerte de dezastre naturale</h2><div id="hz"></div></section></div>
 </main>
 <footer><div class="band sm mut" style="padding-block:28px">Date de la <a href="https://open-meteo.com">Open-Meteo</a>, <a href="https://earthquake.usgs.gov">USGS</a> și <a href="https://eonet.gsfc.nasa.gov">NASA EONET</a>. Indicii și recomandările sunt orientative. Proiect de Andrei Mănescu, <a href="https://github.com/andreim10/meteo-proiect">codul pe GitHub</a>.</div></footer>
 <script>
@@ -175,7 +216,7 @@ const N=(x,d=0)=>x==null||isNaN(x)?"–":((+x).toFixed(d).replace(/^-(0(\.0+)?)$
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),css=(c,a=1)=>`rgba(${c.map(Math.round)},${a})`;
 const mx=a=>a.length?Math.max(...a):0,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let P,D,A,tok=0,S=[],SC={lo:0,hi:1};
+let P,D,A,OUT="",CAR="",tok=0,S=[],SC={lo:0,hi:1};
 
 /* pictograme */
 const sunI='<circle cx="17" cy="17" r="8" fill="#ffd24a"/>',moonI='<path d="M22 24a10 10 0 1 1-4-17 8 8 0 0 0 4 17z" fill="#dfe8ff"/>',cloudI='<path d="M9 25a6 6 0 0 1 .6-12A8 8 0 0 1 25 14a5.600 5.600 0 0 1-.5 11z" fill="#dce9ea"/>';
@@ -245,7 +286,7 @@ function render(quiet){
  const L=Math.min(...d.temperature_2m_min),H=Math.max(...d.temperature_2m_max),zi=["Dum","Lun","Mar","Mie","Joi","Vin","Sâm"];
  $("#days").innerHTML=d.time.map((t,i)=>{const dt=new Date(t+"T12:00"),a=d.temperature_2m_min[i],b=d.temperature_2m_max[i];if(a==null||b==null)return"";
   return `<div class="row day"><div><b>${i?zi[dt.getDay()]:"Azi"}</b><div class="sub">${+t.slice(8)}.${t.slice(5,7)}</div></div>${icon(d.weather_code[i])}<div class="sub d"><span style="color:var(--ink)">${W[d.weather_code[i]]||""}</span><br>${d.precipitation_probability_max[i]??0}% precipitații, ${N(d.precipitation_sum[i],1)} mm. UV ${N(d.uv_index_max[i])}. Se simte ${N(d.apparent_temperature_min[i])}° la ${N(d.apparent_temperature_max[i])}°</div><span class="n mut">${N(a)}°</span>${bar(a,b,L,H)}<b class="n" style="text-align:left">${N(b)}°</b></div>`}).join("");
- home();health();hz();cities();hist()}
+ home();health();hz();cities();hist();dispatchEvent(new Event("meteo"))}
 
 function hero(){if(!S.length)return;const s=S[target]||S[0],d=D.daily,di=Math.max(0,d.time.indexOf(s.time.slice(0,10)));
  $("#when").textContent=target?`${di?"mâine":"azi"}, la ${s.time.slice(11)}`:`acum, ora locală ${D.current.time.slice(11)}`;
@@ -272,6 +313,8 @@ function home(){
  const ex=[o[1]];if(p12>=40||rain(c.weather_code))ex.push("ia umbrela");
  if(uv>=6)ex.push("ochelari de soare și SPF 30+");else if(uv>=3)ex.push("ochelari de soare");if(c.wind_gusts_10m>=45)ex.push("ceva rezistent la vânt");
  const run=Math.max(0,Math.min(10,Math.round(10-Math.max(0,4-t)*.4-Math.max(0,t-18)*.5-p12*.08-Math.max(0,c.wind_speed_10m-25)*.15)));
+ $("#quick").innerHTML=[["Rufe",lau],["Mașină",car],["Haine",o[0]]].map(x=>`<a href="#azi"><span>${x[0]}:</span> ${x[1].toLowerCase()}</a>`).join("");
+ OUT=o[0]+" "+ex.join(", ").replace(/^/,", ").replace(", și"," și")+".";OUT=OUT.replace(" ,",",").replace("  "," ");CAR=car;
  $("#home").innerHTML=[["Cu ce te îmbraci",o[0],ex.join(", ")],["Alergat sau bicicletă acum",run+" din 10",run>=7?"condiții bune":run>=4?"se poate":"mai bine înăuntru"],["Spălat mașina",car,`șansă de ploaie în 48 h: ${N(pr)}%`],["Uscat rufe afară",lau,`umiditate ${N(hu)}%, vânt ${N(wd)} km/h`]].map(x=>`<div><h3>${x[0]}</h3><p class="big">${x[1]}</p><p class="sm mut">${x[2]}</p></div>`).join("")}
 
 function health(){
@@ -372,7 +415,7 @@ function astro(m){const d=D.daily;let best=-1e9,f=0,day=false,mid=.5;
   const pb=i?ms(d.sunset[i-1]):b-1440;if(m>pb&&m<a)mid=(m-pb)/(a-pb)}
  if(best<-1e8){const on=S[0]?.day;return{day:!!on,e:on?200:-200,f:.5}}
  return{day,e:best,f:day?f:mid}}
-function hillY(){const yB=Hd-118,amp=Math.min(150,Hd*.19),r=Math.max(4,SC.hi-SC.lo),md=(SC.hi+SC.lo)/2;return t=>yB-34-amp*(.5+(t-md)/r)}
+function hillY(){const yB=Hd-118,amp=Wd<600?105:Math.min(150,Hd*.19),r=Math.max(4,SC.hi-SC.lo),md=(SC.hi+SC.lo)/2;return t=>yB-34-amp*(.5+(t-md)/r)}
 const px=k=>{const p=Math.max(28,Wd*.04);return p+k*(Wd-2*p)/Math.max(1,S.length-1)};
 const curve=k=>{const n=S.length-1,i=Math.min(n,Math.floor(k)),u=k-i,v=q=>S[clamp(q,0,n)].t,a=v(i-1),b=v(i),c=v(i+1),d=v(i+2);return b+u*((c-a)/2+u*(a-2.5*b+2*c-d/2+u*(1.5*(b-c)+(d-a)/2)))};
 function ridge(Y){x.beginPath();x.moveTo(-9,Hd+9);x.lineTo(-9,Y(S[0].t));x.lineTo(px(0),Y(S[0].t));for(let k=.125;k<=S.length-1;k+=.125)x.lineTo(px(k),Y(curve(k)));x.lineTo(Wd+9,Y(S.at(-1).t));x.lineTo(Wd+9,Hd+9);x.closePath()}
@@ -442,6 +485,7 @@ $("#snd").onclick=()=>{const b=$("#snd");if(src){src.stop();src=null;b.setAttrib
  const buf=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=buf.getChannelData(0);let p=0;for(let i=0;i<d.length;i++){p=p*.6+(Math.random()*2-1)*.4;d[i]=p*.5}
  src=ac.createBufferSource();src.buffer=buf;src.loop=true;const g=ac.createGain();g.gain.value=.2;src.connect(g).connect(ac.destination);src.start();b.setAttribute("aria-pressed",true)};
 
+window.M={get D(){return D},get P(){return P},get A(){return A},get OUT(){return OUT},get CAR(){return CAR},$,J,esc,N,W,rain,snow,storm,fog,icon,km,geo,msg,ms,clamp,avg,mx,hi,nx,warns,API};
 /* pornire: ?oras=…, ultimul oraș sau București; reîmprospătare la 15 minute */
 {const u=new URLSearchParams(location.search),n=u.get("oras"),la=u.has("lat")?+u.get("lat"):NaN,lo=u.has("lon")?+u.get("lon"):NaN,l=store.get("loc");
  if(n)isFinite(la)&&isFinite(lo)?byName(n,la,lo):byName(n);else if(l&&l.name)byName(l.name,l.latitude,l.longitude);else byName("București")}
@@ -449,5 +493,6 @@ let fresh=Date.now();const refresh=()=>{if(P&&!document.hidden&&Date.now()-fresh
 setInterval(refresh,6e4);document.addEventListener("visibilitychange",refresh);
 }
 </script>
+<script src="extra.js"></script>
 </body>
 </html>
